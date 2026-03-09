@@ -1,0 +1,358 @@
+/* ============================================
+   responsive.css — Media queries for all devices
+   ============================================ */
+
+/* ===== TABLET (max-width: 768px) ===== */
+@media (max-width: 768px) {
+  .title-text {
+    font-size: 2.5rem;
+  }
+
+  .title-subtitle {
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+  }
+
+  .title-droplet {
+    width: 60px;
+    height: 75px;
+  }
+
+  .levels-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 0.8rem;
+  }
+
+  .jugs-container {
+    gap: 1.5rem;
+    min-height: 240px;
+    padding: 1rem;
+  }
+
+  .jug-glass {
+    width: 85px;
+    height: 190px;
+  }
+
+  .game-stats {
+    gap: 1.5rem;
+  }
+
+  .stat-value {
+    font-size: 1.2rem;
+  }
+
+  .howto-content {
+    grid-template-columns: 1fr;
+  }
+
+  .modal {
+    padding: 1.5rem;
+  }
+
+  .action-buttons {
+    padding: 0.5rem;
+  }
+
+  .btn-action {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.75rem;
+  }
+
+  .game-toolbar {
+    gap: 0.3rem;
+    padding: 0.5rem 0.5rem 1rem;
+  }
+
+  .btn-tool {
+    padding: 0.4rem 0.7rem;
+  }
+}
+
+/* ===== MOBILE (max-width: 480px) ===== */
+@media (max-width: 480px) {
+  html {
+    font-size: 14px;
+  }
+
+  .title-text {
+    font-size: 2rem;
+  }
+
+  .title-subtitle {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+  }
+
+  .title-droplet {
+    width: 50px;
+    height: 65px;
+  }
+
+  .title-buttons {
+    max-width: 240px;
+  }
+
+  .screen-header {
+    padding: 0.6rem 0.8rem;
+  }
+
+  .screen-title {
+    font-size: 1.2rem;
+  }
+
+  .levels-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 0.6rem;
+    padding: 0 0.8rem;
+  }
+
+  .level-card {
+    padding: 0.8rem;
+  }
+
+  .level-card-number {
+    font-size: 1.4rem;
+  }
+
+  .level-card-name {
+    font-size: 0.75rem;
+  }
+
+  .category-cards {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0.8rem;
+  }
+
+  .category-card {
+    width: 100%;
+    max-width: 300px;
+    min-height: auto;
+    padding: 1.2rem 1rem;
+  }
+
+  .category-name {
+    font-size: 1.3rem;
+  }
+
+  .game-header {
+    padding: 0.5rem 0.5rem;
+  }
+
+  .level-name {
+    font-size: 0.9rem;
+  }
+
+  .jugs-container {
+    gap: 1rem;
+    min-height: 200px;
+    padding: 0.5rem;
+  }
+
+  .jug-glass {
+    width: 70px;
+    height: 160px;
+  }
+
+  .jug-label {
+    font-size: 0.85rem;
+  }
+
+  .jug-amount {
+    font-size: 1rem;
+  }
+
+  .jug-marking-label {
+    font-size: 0.45rem;
+  }
+
+  .game-stats {
+    gap: 1rem;
+    padding: 0.3rem 0.5rem;
+  }
+
+  .stat-value {
+    font-size: 1.1rem;
+  }
+
+  .stat-label {
+    font-size: 0.6rem;
+  }
+
+  .action-buttons {
+    padding: 0.3rem 0.5rem;
+    gap: 0.3rem;
+  }
+
+  .action-row {
+    gap: 0.3rem;
+  }
+
+  .btn-action {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.7rem;
+  }
+
+  .game-toolbar {
+    gap: 0.2rem;
+    padding: 0.3rem 0.3rem 1rem;
+  }
+
+  .btn-tool {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.7rem;
+  }
+
+  .btn-tool svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .btn-tool span {
+    font-size: 0.55rem;
+  }
+
+  .modal {
+    width: 95%;
+    padding: 1.2rem;
+    border-radius: var(--radius-md);
+  }
+
+  .modal-title {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+
+  .stars-display .star {
+    font-size: 2rem;
+  }
+
+  .win-stats {
+    gap: 1.2rem;
+  }
+
+  .win-stat strong {
+    font-size: 1.1rem;
+  }
+
+  .howto-step {
+    padding: 0.8rem;
+  }
+
+  .howto-icon {
+    font-size: 1.4rem;
+  }
+
+  .howto-step h3 {
+    font-size: 0.85rem;
+  }
+
+  .howto-step p {
+    font-size: 0.75rem;
+  }
+
+  .hint-toast-content {
+    padding: 0.6rem 1rem;
+    font-size: 0.8rem;
+  }
+
+  .progress-section {
+    padding: 0 0.8rem;
+  }
+}
+
+/* ===== SMALL MOBILE (max-width: 360px) ===== */
+@media (max-width: 360px) {
+  .jug-glass {
+    width: 60px;
+    height: 140px;
+  }
+
+  .jugs-container {
+    gap: 0.6rem;
+  }
+
+  .btn-action {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.65rem;
+  }
+
+  .title-text {
+    font-size: 1.7rem;
+  }
+}
+
+/* ===== LANDSCAPE MOBILE ===== */
+@media (max-height: 500px) and (orientation: landscape) {
+  .jugs-container {
+    min-height: 140px;
+    padding: 0.3rem;
+  }
+
+  .jug-glass {
+    height: 120px;
+    width: 60px;
+  }
+
+  .game-stats {
+    padding: 0.2rem;
+  }
+
+  .game-header {
+    padding: 0.3rem 0.5rem;
+  }
+
+  .title-content {
+    min-height: auto;
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .title-droplet {
+    width: 40px;
+    height: 50px;
+  }
+
+  .title-text {
+    font-size: 1.8rem;
+  }
+}
+
+/* ===== LARGE DESKTOP (min-width: 1200px) ===== */
+@media (min-width: 1200px) {
+  .jug-glass {
+    width: 120px;
+    height: 260px;
+  }
+
+  .jugs-container {
+    gap: 3rem;
+  }
+
+  .levels-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .jug-water {
+    transition: height 0.1s linear;
+  }
+}
+
+/* ===== DARK MODE FORCED (for browsers that might invert) ===== */
+@media (prefers-color-scheme: light) {
+  /* Keep dark theme regardless — it's the game's aesthetic */
+  body {
+    color-scheme: dark;
+  }
+}

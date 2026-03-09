@@ -1,0 +1,337 @@
+/* ============================================
+   animations.css — All keyframe animations
+   ============================================ */
+
+/* ===== FLOATING / BOBBING ===== */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* ===== WAVE ANIMATION ===== */
+@keyframes wave {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ===== BUTTON GLOW ===== */
+@keyframes btnGlow {
+  0%, 100% {
+    box-shadow: 0 2px 10px rgba(26, 107, 255, 0.3),
+                0 0 20px rgba(100, 232, 255, 0);
+  }
+  50% {
+    box-shadow: 0 2px 10px rgba(26, 107, 255, 0.3),
+                0 0 30px rgba(100, 232, 255, 0.15);
+  }
+}
+
+/* ===== PULSE ===== */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* ===== TARGET PULSE (water glow near target) ===== */
+@keyframes targetPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.7; }
+}
+
+/* ===== HINT PULSE ===== */
+@keyframes hintPulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+    border-color: rgba(255, 215, 0, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
+    border-color: rgba(255, 215, 0, 0.8);
+  }
+}
+
+/* ===== STAR REVEAL ===== */
+@keyframes starReveal {
+  0% {
+    transform: scale(0) rotate(-180deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.3) rotate(10deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+/* ===== GLOW BURST ===== */
+@keyframes glowBurst {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3);
+    opacity: 0;
+  }
+}
+
+/* ===== FILL ANIMATION (water flowing from above) ===== */
+.anim-fill::before {
+  content: '';
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 30px;
+  background: linear-gradient(180deg, transparent, rgba(100, 200, 255, 0.6));
+  border-radius: 4px;
+  animation: fillStream 0.6s ease-out forwards;
+  z-index: 10;
+}
+
+@keyframes fillStream {
+  0% {
+    opacity: 0;
+    height: 0;
+  }
+  30% {
+    opacity: 1;
+    height: 30px;
+  }
+  100% {
+    opacity: 0;
+    height: 30px;
+  }
+}
+
+/* ===== EMPTY ANIMATION (water splashing down) ===== */
+.anim-empty::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 8px;
+  background: radial-gradient(ellipse, rgba(100, 200, 255, 0.4), transparent 70%);
+  animation: emptySplash 0.6s ease-out forwards;
+  z-index: 10;
+}
+
+@keyframes emptySplash {
+  0% {
+    transform: translateX(-50%) scale(0.5);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) scale(2.5);
+    opacity: 0;
+  }
+}
+
+/* ===== POUR FROM ANIMATION ===== */
+.anim-pour-from {
+  animation: pourFromShake 0.5s ease-in-out;
+}
+
+@keyframes pourFromShake {
+  0% { transform: rotate(0); }
+  15% { transform: rotate(-3deg); }
+  35% { transform: rotate(2deg); }
+  55% { transform: rotate(-1deg); }
+  100% { transform: rotate(0); }
+}
+
+/* ===== POUR TO ANIMATION ===== */
+.anim-pour-to {
+  animation: pourToRipple 0.5s ease-out;
+}
+
+@keyframes pourToRipple {
+  0% { box-shadow: 0 0 0 0 rgba(100, 200, 255, 0.3); }
+  100% { box-shadow: 0 0 0 12px rgba(100, 200, 255, 0); }
+}
+
+/* ===== SCREEN TRANSITION ===== */
+@keyframes screenFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.screen.active > * {
+  animation: screenFadeIn 0.4s ease-out;
+}
+
+/* ===== LEVEL CARD ENTRANCE ===== */
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.level-card {
+  animation: cardEntrance 0.3s ease-out backwards;
+}
+
+.level-card:nth-child(1) { animation-delay: 0.02s; }
+.level-card:nth-child(2) { animation-delay: 0.04s; }
+.level-card:nth-child(3) { animation-delay: 0.06s; }
+.level-card:nth-child(4) { animation-delay: 0.08s; }
+.level-card:nth-child(5) { animation-delay: 0.10s; }
+.level-card:nth-child(6) { animation-delay: 0.12s; }
+.level-card:nth-child(7) { animation-delay: 0.14s; }
+.level-card:nth-child(8) { animation-delay: 0.16s; }
+.level-card:nth-child(9) { animation-delay: 0.18s; }
+.level-card:nth-child(10) { animation-delay: 0.20s; }
+.level-card:nth-child(11) { animation-delay: 0.22s; }
+.level-card:nth-child(12) { animation-delay: 0.24s; }
+.level-card:nth-child(13) { animation-delay: 0.26s; }
+.level-card:nth-child(14) { animation-delay: 0.28s; }
+.level-card:nth-child(15) { animation-delay: 0.30s; }
+.level-card:nth-child(16) { animation-delay: 0.32s; }
+.level-card:nth-child(17) { animation-delay: 0.34s; }
+.level-card:nth-child(18) { animation-delay: 0.36s; }
+.level-card:nth-child(19) { animation-delay: 0.38s; }
+.level-card:nth-child(20) { animation-delay: 0.40s; }
+
+/* ===== JUG ENTRANCE ===== */
+@keyframes jugEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.jug {
+  animation: jugEntrance 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.jug:nth-child(1) { animation-delay: 0.1s; }
+.jug:nth-child(2) { animation-delay: 0.2s; }
+.jug:nth-child(3) { animation-delay: 0.3s; }
+.jug:nth-child(4) { animation-delay: 0.4s; }
+
+/* ===== MODAL ENTRANCE ===== */
+@keyframes modalSlideIn {
+  from {
+    transform: translateY(30px) scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* ===== NUMBER COUNTER ANIMATION ===== */
+@keyframes countBounce {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.stat-value {
+  transition: transform 0.2s ease;
+}
+
+/* ===== DROPLET BOUNCE (title screen) ===== */
+@keyframes dropletBounce {
+  0%, 100% {
+    transform: translateY(0) scaleX(1) scaleY(1);
+  }
+  30% {
+    transform: translateY(-15px) scaleX(0.95) scaleY(1.05);
+  }
+  50% {
+    transform: translateY(-20px) scaleX(0.92) scaleY(1.08);
+  }
+  80% {
+    transform: translateY(-5px) scaleX(1.02) scaleY(0.98);
+  }
+}
+
+/* ===== WATER SHIMMER ===== */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.jug-water::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 4s linear infinite;
+}
+
+/* ===== RIPPLE EFFECT ON BUTTONS ===== */
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease, height 0.4s ease, opacity 0.4s ease;
+  opacity: 0;
+}
+
+.btn:active::after {
+  width: 200px;
+  height: 200px;
+  opacity: 1;
+  transition: width 0s, height 0s, opacity 0s;
+}
+
+/* ===== PROGRESS BAR SHIMMER ===== */
+.progress-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+.progress-bar {
+  position: relative;
+  overflow: hidden;
+}
