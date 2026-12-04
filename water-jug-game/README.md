@@ -503,6 +503,12 @@ npx serve .
 
 ---
 
+## 📜 License
+
+Released under the [MIT License](../LICENSE): use it, change it, share it, as long as the copyright notice comes along.
+
+---
+
 <br/>
 
 <p align="center">
