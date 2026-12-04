@@ -66,7 +66,7 @@ In the classic version you can fill a jug from the tap and empty a jug into the 
 - **Starting state:** 8L jug has 8 litres, 5L jug has 0, 3L jug has 0
 - **Target:** Get exactly 4 litres into any jug
 
-Here is the optimal solution in 7 moves:
+Here is the optimal solution, in 6 moves (the one the game's own solver finds):
 
 | Move | Action | 8L jug | 5L jug | 3L jug |
 |------|--------|--------|--------|--------|
@@ -74,11 +74,9 @@ Here is the optimal solution in 7 moves:
 | 1 | Pour 8L → 5L | 3 | 5 | 0 |
 | 2 | Pour 5L → 3L | 3 | 2 | 3 |
 | 3 | Pour 3L → 8L | 6 | 2 | 0 |
-| 4 | Pour 5L → 3L | 6 | 0 | 2 |  *(wait — 5L had 2, so 2 goes into 3L)* |
 | 4 | Pour 5L → 3L | 6 | 0 | 2 |
 | 5 | Pour 8L → 5L | 1 | 5 | 2 |
-| 6 | Pour 5L → 3L | 1 | 4 | 3 |
-| 7 | Done | 1 | **4** | 3 |
+| 6 | Pour 5L → 3L | 1 | **4** | 3 |
 
 The 5-litre jug now holds exactly 4 litres. Puzzle solved.
 
@@ -330,7 +328,7 @@ Contains the definitions for all 20 levels as an array of objects. Each level sp
 - `jugs` — array of jug capacities (e.g., `[8, 5, 3]`)
 - `initialState` — how much water starts in each jug (e.g., `[8, 0, 0]`)
 - `target` — the goal amount
-- `optimalMoves` — initially estimated, then verified and overwritten by the BFS at startup
+- `optimalMoves` — the BFS solver's count; it is recomputed and overwritten at startup anyway, so a level edited without updating it still scores correctly
 - `difficulty` — "easy", "medium", or "hard"
 - `description` — a short flavour text shown on the level card
 
@@ -442,10 +440,10 @@ At the end of a level:
 1 star   →  player completed the level at any move count
 ```
 
-Example: Level 1 optimal = 7 moves
-- 7 or fewer moves → 3 stars
-- 8 to 11 moves → 2 stars (ceiling of 7 × 1.5 = ceiling of 10.5 = 11)
-- 12 or more moves → 1 star
+Example: Level 1 optimal = 6 moves
+- 6 or fewer moves → 3 stars
+- 7 to 9 moves → 2 stars (ceiling of 6 × 1.5 = 9)
+- 10 or more moves → 1 star
 
 Only the player's **best** performance is saved. If they complete a level in 2 stars and replay it for 3 stars, the new score replaces the old one. If they replay and get a worse score, the old (better) score is kept.
 
@@ -640,49 +638,49 @@ The animation runs until all particles are invisible, then stops automatically.
 
 | # | Name | Jugs | Start | Target | Optimal |
 |---|------|------|-------|--------|---------|
-| 1 | First Steps | 8, 5, 3 | [8, 0, 0] | 4L | 7 moves |
-| 2 | Small Sips | 7, 4, 3 | [7, 0, 0] | 2L | 6 moves |
-| 3 | Half Full | 6, 4, 3 | [6, 0, 0] | 3L | 2 moves |
-| 4 | Even Split | 10, 7, 3 | [10, 0, 0] | 5L | 6 moves |
-| 5 | Quick Pour | 6, 4, 3 | [0, 4, 3] | 2L | 4 moves |
-| 6 | Simple Share | 9, 5, 4 | [9, 0, 0] | 3L | 6 moves |
-| 7 | The Basics | 8, 5, 3 | [0, 5, 3] | 4L | 7 moves |
+| 1 | First Steps | 8, 5, 3 | [8, 0, 0] | 4L | 6 moves |
+| 2 | Small Sips | 7, 4, 3 | [7, 0, 0] | 2L | 4 moves |
+| 3 | Half Full | 6, 5, 1 | [6, 0, 0] | 3L | 4 moves |
+| 4 | Even Split | 10, 7, 3 | [10, 0, 0] | 5L | 8 moves |
+| 5 | Quick Pour | 6, 4, 3 | [0, 4, 3] | 2L | 3 moves |
+| 6 | Simple Share | 9, 5, 4 | [9, 0, 0] | 3L | 4 moves |
+| 7 | The Basics | 8, 5, 3 | [0, 5, 3] | 4L | 6 moves |
 
-Level 1 is the famous classic puzzle. Level 3 (2 moves) is intentionally very short to give players an early confidence boost. Levels 5 and 7 introduce an important idea: the water doesn't always start in the biggest jug, which changes the feel of the problem even with the same jug sizes as an earlier level.
+Level 1 is the famous classic puzzle. Level 5 (3 moves) is the shortest in the game, the same floor the random generator uses, and Level 4 (8 moves) the longest of the easy tier. Levels 5 and 7 introduce an important idea: the water doesn't always start in the biggest jug, which changes the feel of the problem even with the same jug sizes as an earlier level.
 
 ### Medium Levels (8–14) — 3 jugs, longer and trickier
 
 | # | Name | Jugs | Start | Target | Optimal |
 |---|------|------|-------|--------|---------|
-| 8 | Think Twice | 12, 7, 5 | [12, 0, 0] | 6L | 6 moves |
-| 9 | The Long Way | 11, 7, 4 | [11, 0, 0] | 6L | 8 moves |
-| 10 | Odd One Out | 10, 7, 3 | [0, 7, 3] | 5L | 6 moves |
-| 11 | Deep Dive | 13, 9, 7 | [13, 0, 0] | 6L | 8 moves |
-| 12 | Precision | 15, 7, 4 | [15, 0, 0] | 8L | 6 moves |
-| 13 | Cascade | 9, 7, 2 | [9, 0, 0] | 5L | 6 moves |
-| 14 | Mind Bender | 10, 7, 3 | [10, 0, 0] | 8L | 6 moves |
+| 8 | Think Twice | 12, 7, 5 | [12, 0, 0] | 6L | 10 moves |
+| 9 | The Long Way | 11, 7, 4 | [11, 0, 0] | 6L | 6 moves |
+| 10 | Odd One Out | 10, 7, 3 | [0, 7, 3] | 5L | 8 moves |
+| 11 | Deep Dive | 13, 8, 7 | [13, 0, 0] | 3L | 9 moves |
+| 12 | Precision | 15, 7, 4 | [15, 0, 0] | 9L | 7 moves |
+| 13 | Cascade | 9, 7, 2 | [9, 0, 0] | 8L | 7 moves |
+| 14 | Mind Bender | 10, 7, 3 | [10, 0, 0] | 8L | 7 moves |
 
-These levels use larger jugs and targets that require more creative thinking. Level 9 (8 optimal moves) is the longest of the medium tier. Level 13 introduces a tiny 2-litre jug — using it as a precise measuring tool is key, as such a small jug forces very deliberate pouring.
+These levels use larger jugs and targets that require more creative thinking. Level 8 (10 optimal moves) is the longest of the medium tier. Level 13 introduces a tiny 2-litre jug as the measuring tool: the shortest route cascades water from the 9 through the 7 into the 2 and back again, over and over.
 
 ### Hard Levels (15–20) — 3–4 jugs, complex configurations
 
 | # | Name | Jugs | Start | Target | Optimal |
 |---|------|------|-------|--------|---------|
-| 15 | Triple Threat | 12, 8, 5 | [12, 0, 0] | 9L | 6 moves |
-| 16 | Grand Master | 11, 7, 5, 3 | [11, 0, 0, 0] | 4L | 4 moves |
-| 17 | The Alchemist | 15, 11, 7, 4 | [15, 0, 0, 0] | 9L | 4 moves |
-| 18 | Four Vessels | 16, 9, 7, 3 | [16, 0, 0, 0] | 8L | 4 moves |
-| 19 | Labyrinth | 13, 9, 7, 4 | [13, 0, 0, 0] | 10L | 4 moves |
-| 20 | The Final Drop | 14, 9, 7, 3 | [14, 0, 0, 0] | 11L | 4 moves |
+| 15 | Triple Threat | 12, 8, 5 | [12, 0, 0] | 11L | 7 moves |
+| 16 | Grand Master | 11, 8, 7, 4 | [11, 0, 0, 0] | 9L | 7 moves |
+| 17 | The Alchemist | 15, 11, 7, 4 | [15, 0, 0, 0] | 9L | 7 moves |
+| 18 | Four Vessels | 16, 9, 7, 3 | [16, 0, 0, 0] | 8L | 6 moves |
+| 19 | Labyrinth | 13, 12, 7, 6 | [13, 0, 0, 0] | 10L | 8 moves |
+| 20 | The Final Drop | 15, 13, 11, 2 | [15, 0, 0, 0] | 14L | 11 moves |
 
-Levels 16–20 introduce the 4-jug configuration. Interestingly, having more jugs gives you more options, so the optimal solutions are actually shorter (4 moves) — but finding those 4 correct moves out of all the possibilities is harder because the state space is larger and the correct sequence is less intuitive. The mental overhead of tracking 4 jugs simultaneously is the true challenge.
+Levels 16–20 introduce the 4-jug configuration. A fourth jug doubles the pours available from every state (twelve instead of six), so the shortest solutions stay close to the medium tier's (6 to 8 moves), but they are far harder to find: the water in a 3-jug level can only ever reach 12 to 28 different arrangements, while each 4-jug level has 170 to 263. Level 20, The Final Drop, is the longest puzzle in the game at 11 moves, through the largest space of all. The mental overhead of tracking 4 jugs simultaneously is the true challenge.
 
 ### The Difficulty Curve
 
 The progression is deliberate:
 - Easy levels teach the core mechanic and build intuition
 - Medium levels introduce larger numbers and longer chains of reasoning
-- Hard levels add the complexity of a 4th jug while keeping optimal paths short but non-obvious
+- Hard levels add a 4th jug, and with it a space of states about ten times larger, ending on the game's longest puzzle
 
 ---
 

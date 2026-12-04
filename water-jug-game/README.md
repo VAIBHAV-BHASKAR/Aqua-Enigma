@@ -436,13 +436,13 @@ npx serve .
 
 | # | Name | Jugs | Start | Target | Optimal |
 |:-:|------|:----:|:-----:|:------:|:-------:|
-| 1 | First Steps | 8, 5, 3 | [8, 0, 0] | **4L** | 7 moves |
-| 2 | Small Sips | 7, 4, 3 | [7, 0, 0] | **2L** | 6 moves |
-| 3 | Half Full | 6, 4, 3 | [6, 0, 0] | **3L** | 2 moves |
-| 4 | Even Split | 10, 7, 3 | [10, 0, 0] | **5L** | 6 moves |
-| 5 | Quick Pour | 6, 4, 3 | [0, 4, 3] | **2L** | 4 moves |
-| 6 | Simple Share | 9, 5, 4 | [9, 0, 0] | **3L** | 6 moves |
-| 7 | The Basics | 8, 5, 3 | [0, 5, 3] | **4L** | 7 moves |
+| 1 | First Steps | 8, 5, 3 | [8, 0, 0] | **4L** | 6 moves |
+| 2 | Small Sips | 7, 4, 3 | [7, 0, 0] | **2L** | 4 moves |
+| 3 | Half Full | 6, 5, 1 | [6, 0, 0] | **3L** | 4 moves |
+| 4 | Even Split | 10, 7, 3 | [10, 0, 0] | **5L** | 8 moves |
+| 5 | Quick Pour | 6, 4, 3 | [0, 4, 3] | **2L** | 3 moves |
+| 6 | Simple Share | 9, 5, 4 | [9, 0, 0] | **3L** | 4 moves |
+| 7 | The Basics | 8, 5, 3 | [0, 5, 3] | **4L** | 6 moves |
 
 </details>
 
@@ -452,13 +452,13 @@ npx serve .
 
 | # | Name | Jugs | Start | Target | Optimal |
 |:-:|------|:----:|:-----:|:------:|:-------:|
-| 8 | Think Twice | 12, 7, 5 | [12, 0, 0] | **6L** | 6 moves |
-| 9 | The Long Way | 11, 7, 4 | [11, 0, 0] | **6L** | 8 moves |
-| 10 | Odd One Out | 10, 7, 3 | [0, 7, 3] | **5L** | 6 moves |
-| 11 | Deep Dive | 13, 9, 7 | [13, 0, 0] | **6L** | 8 moves |
-| 12 | Precision | 15, 7, 4 | [15, 0, 0] | **8L** | 6 moves |
-| 13 | Cascade | 9, 7, 2 | [9, 0, 0] | **5L** | 6 moves |
-| 14 | Mind Bender | 10, 7, 3 | [10, 0, 0] | **8L** | 6 moves |
+| 8 | Think Twice | 12, 7, 5 | [12, 0, 0] | **6L** | 10 moves |
+| 9 | The Long Way | 11, 7, 4 | [11, 0, 0] | **6L** | 6 moves |
+| 10 | Odd One Out | 10, 7, 3 | [0, 7, 3] | **5L** | 8 moves |
+| 11 | Deep Dive | 13, 8, 7 | [13, 0, 0] | **3L** | 9 moves |
+| 12 | Precision | 15, 7, 4 | [15, 0, 0] | **9L** | 7 moves |
+| 13 | Cascade | 9, 7, 2 | [9, 0, 0] | **8L** | 7 moves |
+| 14 | Mind Bender | 10, 7, 3 | [10, 0, 0] | **8L** | 7 moves |
 
 </details>
 
@@ -468,12 +468,12 @@ npx serve .
 
 | # | Name | Jugs | Start | Target | Optimal |
 |:-:|------|:----:|:-----:|:------:|:-------:|
-| 15 | Triple Threat | 12, 8, 5 | [12, 0, 0] | **9L** | 6 moves |
-| 16 | Grand Master | 11, 7, 5, 3 | [11, 0, 0, 0] | **4L** | 4 moves |
-| 17 | The Alchemist | 15, 11, 7, 4 | [15, 0, 0, 0] | **9L** | 4 moves |
-| 18 | Four Vessels | 16, 9, 7, 3 | [16, 0, 0, 0] | **8L** | 4 moves |
-| 19 | Labyrinth | 13, 9, 7, 4 | [13, 0, 0, 0] | **10L** | 4 moves |
-| 20 | The Final Drop | 14, 9, 7, 3 | [14, 0, 0, 0] | **11L** | 4 moves |
+| 15 | Triple Threat | 12, 8, 5 | [12, 0, 0] | **11L** | 7 moves |
+| 16 | Grand Master | 11, 8, 7, 4 | [11, 0, 0, 0] | **9L** | 7 moves |
+| 17 | The Alchemist | 15, 11, 7, 4 | [15, 0, 0, 0] | **9L** | 7 moves |
+| 18 | Four Vessels | 16, 9, 7, 3 | [16, 0, 0, 0] | **8L** | 6 moves |
+| 19 | Labyrinth | 13, 12, 7, 6 | [13, 0, 0, 0] | **10L** | 8 moves |
+| 20 | The Final Drop | 15, 13, 11, 2 | [15, 0, 0, 0] | **14L** | 11 moves |
 
 </details>
 
