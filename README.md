@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/screenshots/title-screen.png" alt="Aqua Enigma Title Screen" width="700"/>
+  <img src="water-jug-game/assets/screenshots/title-screen.png" alt="Aqua Enigma Title Screen" width="700"/>
 </p>
 
 <h1 align="center">
@@ -52,7 +52,7 @@ Aqua Enigma is a **constraint satisfaction puzzle** inspired by the classic Wate
 The moment you open the game, you're greeted by an **enchanted water oasis** — an atmospheric dark theme with floating ambient particles, glowing droplet animation, and a hauntingly beautiful title.
 
 <p align="center">
-  <img src="assets/screenshots/title-screen.png" alt="Title Screen" width="700"/>
+  <img src="water-jug-game/assets/screenshots/title-screen.png" alt="Title Screen" width="700"/>
 </p>
 
 <br/>
@@ -62,7 +62,7 @@ The moment you open the game, you're greeted by an **enchanted water oasis** —
 Not sure how it works? The **How to Play** modal breaks everything down with clear icons and concise instructions.
 
 <p align="center">
-  <img src="assets/screenshots/how-to-play.png" alt="How to Play" width="500"/>
+  <img src="water-jug-game/assets/screenshots/how-to-play.png" alt="How to Play" width="500"/>
 </p>
 
 <br/>
@@ -72,7 +72,7 @@ Not sure how it works? The **How to Play** modal breaks everything down with cle
 Pick a difficulty tier from three categories. Each card shows your progress — how many levels you've conquered and how many stars you've earned.
 
 <p align="center">
-  <img src="assets/screenshots/category-select.png" alt="Difficulty Selection" width="700"/>
+  <img src="water-jug-game/assets/screenshots/category-select.png" alt="Difficulty Selection" width="700"/>
 </p>
 
 <br/>
@@ -82,7 +82,7 @@ Pick a difficulty tier from three categories. Each card shows your progress — 
 Dive into the level grid. Each level card shows the jug configuration, target amount, and your star rating. Locked levels show a padlock — complete one to unlock the next!
 
 <p align="center">
-  <img src="assets/screenshots/level-select.png" alt="Level Select Grid" width="700"/>
+  <img src="water-jug-game/assets/screenshots/level-select.png" alt="Level Select Grid" width="700"/>
 </p>
 
 <br/>
@@ -92,13 +92,13 @@ Dive into the level grid. Each level card shows the jug configuration, target am
 Here's where the magic happens. Gorgeous glass jugs with **real-time animated water**, liter markings, golden target lines, and smooth wave effects. Pour water between jugs using the action buttons below.
 
 <p align="center">
-  <img src="assets/screenshots/gameplay.png" alt="Gameplay - Start" width="700"/>
+  <img src="water-jug-game/assets/screenshots/gameplay.png" alt="Gameplay - Start" width="700"/>
 </p>
 
 After a few moves, watch the water redistribute. The color shifts dynamically — glowing **golden** when a jug holds the target amount!
 
 <p align="center">
-  <img src="assets/screenshots/gameplay-action.png" alt="Gameplay - After Moves" width="700"/>
+  <img src="water-jug-game/assets/screenshots/gameplay-action.png" alt="Gameplay - After Moves" width="700"/>
 </p>
 
 <br/>
@@ -108,7 +108,7 @@ After a few moves, watch the water redistribute. The color shifts dynamically �
 The built-in **BFS solver** calculates the optimal next move from your current state. The hint appears as an elegant golden toast, and the matching action button pulses with a glow.
 
 <p align="center">
-  <img src="assets/screenshots/hint-system.png" alt="Hint System" width="700"/>
+  <img src="water-jug-game/assets/screenshots/hint-system.png" alt="Hint System" width="700"/>
 </p>
 
 <br/>
@@ -118,7 +118,7 @@ The built-in **BFS solver** calculates the optimal next move from your current s
 Solve the puzzle and celebrate! A **confetti explosion** erupts across the screen, stars animate in one by one with sound effects, and your stats are displayed — moves, optimal count, and time.
 
 <p align="center">
-  <img src="assets/screenshots/win-screen.png" alt="Win Screen with Confetti" width="500"/>
+  <img src="water-jug-game/assets/screenshots/win-screen.png" alt="Win Screen with Confetti" width="500"/>
 </p>
 
 <br/>
@@ -128,9 +128,9 @@ Solve the puzzle and celebrate! A **confetti explosion** erupts across the scree
 Take a break or customize your experience. Toggle sound effects, background music, timer display, particles, and even a challenge mode with move limits.
 
 <p align="center">
-  <img src="assets/screenshots/pause-modal.png" alt="Pause Modal" width="400"/>
+  <img src="water-jug-game/assets/screenshots/pause-modal.png" alt="Pause Modal" width="400"/>
   &nbsp;&nbsp;&nbsp;
-  <img src="assets/screenshots/settings.png" alt="Settings Modal" width="400"/>
+  <img src="water-jug-game/assets/screenshots/settings.png" alt="Settings Modal" width="400"/>
 </p>
 
 <br/>
@@ -140,9 +140,9 @@ Take a break or customize your experience. Toggle sound effects, background musi
 Every screen adapts beautifully to mobile, tablet, and desktop. The jugs resize, buttons reflow, and the dark theme glows on every device.
 
 <p align="center">
-  <img src="assets/screenshots/mobile-title.png" alt="Mobile Title Screen" width="280"/>
+  <img src="water-jug-game/assets/screenshots/mobile-title.png" alt="Mobile Title Screen" width="280"/>
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="assets/screenshots/mobile-categories.png" alt="Mobile Categories" width="280"/>
+  <img src="water-jug-game/assets/screenshots/mobile-categories.png" alt="Mobile Categories" width="280"/>
 </p>
 
 <br/>
@@ -354,7 +354,8 @@ water-jug-game/
 
 ```bash
 # Clone the repo
-git clone https://github.com/your-username/aqua-enigma.git
+git clone https://github.com/VAIBHAV-BHASKAR/Aqua-Enigma.git
+cd Aqua-Enigma
 
 # Open in browser — that's it!
 open water-jug-game/index.html
@@ -366,6 +367,8 @@ open water-jug-game/index.html
 ### Or Use a Local Server
 
 ```bash
+cd water-jug-game
+
 # Python
 python -m http.server 8000
 
@@ -484,28 +487,28 @@ npx serve .
 ## 🎪 Gallery
 
 <p align="center">
-  <img src="assets/screenshots/gameplay.png" alt="Gameplay" width="400"/>
+  <img src="water-jug-game/assets/screenshots/gameplay.png" alt="Gameplay" width="400"/>
   &nbsp;
-  <img src="assets/screenshots/gameplay-action.png" alt="Gameplay Action" width="400"/>
+  <img src="water-jug-game/assets/screenshots/gameplay-action.png" alt="Gameplay Action" width="400"/>
 </p>
 <p align="center">
-  <img src="assets/screenshots/category-select.png" alt="Categories" width="400"/>
+  <img src="water-jug-game/assets/screenshots/category-select.png" alt="Categories" width="400"/>
   &nbsp;
-  <img src="assets/screenshots/win-screen.png" alt="Victory" width="400"/>
+  <img src="water-jug-game/assets/screenshots/win-screen.png" alt="Victory" width="400"/>
 </p>
 <p align="center">
-  <img src="assets/screenshots/mobile-title.png" alt="Mobile" width="200"/>
+  <img src="water-jug-game/assets/screenshots/mobile-title.png" alt="Mobile" width="200"/>
   &nbsp;&nbsp;
-  <img src="assets/screenshots/mobile-categories.png" alt="Mobile Categories" width="200"/>
+  <img src="water-jug-game/assets/screenshots/mobile-categories.png" alt="Mobile Categories" width="200"/>
   &nbsp;&nbsp;
-  <img src="assets/screenshots/hint-system.png" alt="Hint" width="400"/>
+  <img src="water-jug-game/assets/screenshots/hint-system.png" alt="Hint" width="400"/>
 </p>
 
 ---
 
 ## 📜 License
 
-Released under the [MIT License](../LICENSE): use it, change it, share it, as long as the copyright notice comes along.
+Released under the [MIT License](LICENSE): use it, change it, share it, as long as the copyright notice comes along.
 
 ---
 
